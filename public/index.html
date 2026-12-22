@@ -1,1 +1,96 @@
-<!-- ARTUR CONNECT -->
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ARTUR CONNECT</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">AC</div>
+    <div>
+      <div class="brand">ARTUR CONNECT</div>
+      <div class="tagline">SEU ESPAÇO PRIVADO DE SUPORTE</div>
+    </div>
+    <div class="top-status"><span class="dot"></span> CONEXÃO SEGURA POR PERMISSÃO</div>
+  </header>
+
+  <main class="shell">
+    <section id="lobby" class="lobby">
+      <div class="hero">
+        <div class="eyebrow">CONECTE • COMPARTILHE • CONVERSE</div>
+        <h1>Ajude seus amigos<br><span>de qualquer lugar.</span></h1>
+        <p>Crie uma sala privada, convide seus amigos e compartilhe sua tela com áudio e chat. A transmissão só começa quando você autorizar no navegador.</p>
+      </div>
+
+      <div class="join-card">
+        <label for="name">SEU NOME</label>
+        <input id="name" maxlength="24" placeholder="Como seus amigos vão te ver?" autocomplete="nickname">
+        <button id="createBtn" class="primary">＋ Criar sala</button>
+        <div class="separator"><span>OU ENTRE EM UMA SALA</span></div>
+        <label for="roomCode">CÓDIGO DA SALA</label>
+        <input id="roomCode" maxlength="8" placeholder="EX: A1B2C3" class="code-input">
+        <button id="joinBtn" class="secondary">Entrar na sala</button>
+        <div id="lobbyError" class="error"></div>
+      </div>
+    </section>
+
+    <section id="room" class="room hidden">
+      <div class="room-head">
+        <div>
+          <div class="eyebrow">SALA PRIVADA</div>
+          <h2>Sala <span id="roomLabel" class="room-code"></span></h2>
+          <p id="roomHint">Compartilhe o código com seus amigos.</p>
+        </div>
+        <button id="copyCode" class="secondary small">Copiar código</button>
+      </div>
+
+      <div class="workspace">
+        <section class="stage">
+          <div class="stage-top">
+            <div><span class="live-dot"></span> TELA COMPARTILHADA</div>
+            <div id="shareState" class="muted">Ninguém está compartilhando</div>
+          </div>
+          <div id="videoGrid" class="video-grid">
+            <div id="emptyStage" class="empty-stage">
+              <div class="screen-icon">▣</div>
+              <h3>A tela compartilhada aparecerá aqui</h3>
+              <p>Use “Compartilhar minha tela” para mostrar uma janela, aba ou monitor.</p>
+            </div>
+          </div>
+          <div class="controls">
+            <button id="shareBtn" class="primary">▣ Compartilhar minha tela</button>
+            <button id="stopShareBtn" class="secondary" disabled>Parar compartilhamento</button>
+            <button id="micBtn" class="secondary">Microfone: desligado</button>
+            <button id="leaveBtn" class="danger">Sair da sala</button>
+          </div>
+          <p class="privacy-note">O navegador sempre mostra a seleção de tela e pede sua autorização. Este site não controla o computador de ninguém.</p>
+        </section>
+
+        <aside class="side-panel">
+          <div class="panel people-panel">
+            <div class="panel-title">PESSOAS NA SALA <span id="peopleCount" class="count">1</span></div>
+            <div id="peopleList" class="people-list"></div>
+          </div>
+          <div class="panel chat-panel">
+            <div class="panel-title">CHAT DA SALA</div>
+            <div id="chatMessages" class="chat-messages">
+              <div class="chat-empty">As mensagens aparecerão aqui.</div>
+            </div>
+            <form id="chatForm" class="chat-form">
+              <input id="chatInput" maxlength="500" placeholder="Escreva uma mensagem..." autocomplete="off">
+              <button class="send" type="submit">➤</button>
+            </form>
+          </div>
+        </aside>
+      </div>
+    </section>
+    <div id="toast" class="toast"></div>
+  </main>
+  <footer>ARTUR CONNECT • V1 • Compartilhamento de tela com consentimento</footer>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
+
