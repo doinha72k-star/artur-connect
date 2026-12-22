@@ -1,0 +1,35 @@
+ARTUR CONNECT V1 - PROTOTIPO WEB
+
+O que inclui:
+- Criar sala com código aleatório.
+- Entrar em sala com código.
+- Compartilhar tela com autorização nativa do navegador.
+- Voz pelo microfone, ativada pelo próprio usuário.
+- Chat em tempo real.
+- Até 6 pessoas por sala no protótipo.
+
+COMO EXECUTAR LOCALMENTE
+1. Instale Node.js LTS: https://nodejs.org/
+2. Extraia a pasta.
+3. Abra o terminal dentro da pasta ARTUR_CONNECT.
+4. Execute: npm install
+5. Execute: npm start
+6. No próprio PC, abra http://localhost:3000
+
+PARA TESTAR COM AMIGOS
+O localhost só funciona no seu computador. Para amigos de fora da sua rede, o servidor precisa ser publicado em um serviço com HTTPS e WebSocket habilitado.
+O compartilhamento de tela e o microfone exigem contexto seguro: HTTPS (ou localhost durante desenvolvimento).
+Para conexões entre redes diferentes, este protótipo usa servidor STUN público; algumas redes/firewalls podem exigir TURN, que ainda não está configurado.
+Não compartilhe a URL local como se fosse pública.
+
+LIMITES E SEGURANCA
+- Protótipo inicial, não é um serviço pronto para uso público.
+- Não há login nem senha nas salas; o código é a forma de convite. Não publique códigos de salas privadas.
+- O servidor mantém lista de participantes e retransmite sinalização e mensagens; o áudio/vídeo é enviado via WebRTC entre navegadores quando a rede permite.
+- Não há gravação nem controle remoto.
+- Compartilhamento só começa após a pessoa clicar e autorizar no seletor do navegador.
+- Limite atual: 6 participantes por sala; transmissão em malha pode pesar conforme quantidade de participantes.
+- Para produção: autenticação, expiração de salas, rate limit, TURN, moderação, HTTPS, logs mínimos e testes de segurança.
+
+OBSERVAÇÃO
+A versão foi preparada como protótipo de código. Precisa ser executada e testada em dois navegadores/dispositivos antes de ser considerada funcional.
